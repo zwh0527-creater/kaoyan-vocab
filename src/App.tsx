@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import wordDetailsMeta from './data/word-details-meta.json'
 import corpusMeta from './data/corpus-meta.json'
 import studyMeaningsMeta from './data/study-meanings-meta.json'
@@ -27,7 +27,9 @@ import {
 import type { MeaningOverrideV1, StudyStateV4, WordEntry } from './types'
 import { checkPwaUpdate, subscribeToPwaUpdate, updatePwa } from './pwa'
 
-type Screen = 'home' | 'study' | 'group-summary' | 'summary' | 'settings' | 'mastered' | 'search'
+const ClozeScreen = lazy(() => import('./components/ClozeScreen'))
+
+type Screen = 'home' | 'study' | 'group-summary' | 'summary' | 'settings' | 'mastered' | 'search' | 'cloze'
 type Toast = { id: number; message: string }
 type GroupSummary = { reviewed: number; mastered: number; groupNumber: number }
 
@@ -206,10 +208,16 @@ function App({ words }: { words: WordEntry[] }) {
           onStudy={() => setScreen('study')}
           onSearch={() => setScreen('search')}
           onMastered={() => setScreen('mastered')}
+          onCloze={() => setScreen('cloze')}
           onSettings={() => setScreen('settings')}
           onUpdate={() => void updatePwa()}
           updateReady={updateReady}
         />
+      ) : null}
+      {screen === 'cloze' ? (
+        <Suspense fallback={<main className="bootstrap-screen"><span>正在载入完形词汇…</span><button className="text-button" type="button" onClick={() => setScreen('home')}>返回首页</button></main>}>
+          <ClozeScreen onBack={() => setScreen('home')} onNotify={notify} />
+        </Suspense>
       ) : null}
       {screen === 'study' ? (
         <StudyScreen
@@ -280,6 +288,7 @@ interface HomeProps {
   onStudy: () => void
   onSearch: () => void
   onMastered: () => void
+  onCloze: () => void
   onSettings: () => void
   onUpdate: () => void
   updateReady: boolean
@@ -292,6 +301,7 @@ function HomeScreen({
   onStudy,
   onSearch,
   onMastered,
+  onCloze,
   onSettings,
   onUpdate,
   updateReady
@@ -357,6 +367,10 @@ function HomeScreen({
       <button className="book-link" type="button" onClick={onMastered}>
         <span><strong>熟词本</strong><small>只收你确认已经吃透的词</small></span>
         <b>{state.masteredIds.length} 词</b>
+      </button>
+      <button className="book-link" type="button" onClick={onCloze}>
+        <span><strong>完形词汇筛选</strong><small>2017—2026 · 英语一 / 二 · 只消除，不分轮次</small></span>
+        <b>进入 ›</b>
       </button>
       {updateReady ? <button className="update-link" type="button" onClick={onUpdate}>应用已下载的新版本</button> : null}
     </main>
