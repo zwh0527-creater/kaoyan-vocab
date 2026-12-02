@@ -1,0 +1,25 @@
+.cloze-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cloze-header strong{font-size:17px}
+.cloze-header button:disabled{opacity:.35;cursor:default}
+.cloze-intro{padding:24px 0 8px}
+.cloze-intro h1{font-family:var(--display);font-size:clamp(26px,7vw,36px);margin:0;line-height:1.3}
+.cloze-intro p:not(.round-label){font-size:13px;line-height:1.6;color:var(--muted);margin:10px 0 18px}
+.cloze-counts{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.cloze-counts b{font-family:var(--serif);color:var(--ink);font-size:32px;font-weight:500}
+.cloze-intro .progress-track{margin:8px 0 12px;height:4px}
+.cloze-controls{position:sticky;top:0;z-index:3;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--line)}
+.cloze-tabs{display:flex;gap:6px}
+.cloze-tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--paper-raised);border-radius:4px;font-size:14px;cursor:pointer}
+.cloze-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cloze-search{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cloze-search input{flex:1;min-width:0;width:100%;min-height:44px;font-size:16px;padding:8px 10px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--line);border-radius:4px}
+.cloze-search button{white-space:nowrap;font-size:13px}
+.cloze-row{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;align-items:center;min-height:76px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cloze-word{min-width:0;display:flex;flex-direction:column;gap:6px}
+.cloze-word strong{font-family:var(--serif);font-size:23px;line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+.cloze-word span,.cloze-meaning{font-size:14px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.cloze-meaning{border:0;background:transparent;text-align:left;padding:6px 0;min-height:32px;cursor:pointer}
+.cloze-check{display:grid;place-items:center;width:52px;height:52px;cursor:pointer}
+.cloze-check input{width:26px;height:26px;margin:0;accent-color:var(--accent);cursor:pointer}
+.cloze-more{width:100%;margin-top:20px;border:1px solid var(--line-strong);background:var(--paper-raised)}
+.cloze-note{margin-top:28px;font-size:12px;line-height:1.7;color:var(--muted)}
